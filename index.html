@@ -106,6 +106,20 @@ details p{color:var(--muted);margin:10px 0 0;font-size:14.5px}
 .notice.block code{display:inline;white-space:normal;word-break:break-all;margin-top:6px}
 .nicon{color:var(--accent);flex:0 0 18px}
 .nicon svg{width:18px;height:18px;display:block;margin-top:4px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:620px){.shots{grid-template-columns:1fr}}
+.shot{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  transition:transform .18s,border-color .18s}
+.shot:hover{border-color:rgba(255,176,32,.5);transform:translateY(-2px)}
+.shot img{display:block;width:100%;height:auto;background:#0b0716}
+.shot span{display:block;padding:10px 14px;font-size:13.5px;color:var(--muted)}
+.shot span b{color:var(--text);font-weight:700}
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(4,2,8,.93);display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.lightbox .x{position:absolute;top:14px;inset-inline-end:18px;width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.1);border:1px solid var(--line2);color:#f3edff;font-size:20px;cursor:pointer;font-family:inherit}
+.lightbox .x:hover{background:rgba(255,255,255,.2)}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13.5px}
 footer .fwrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
 @media(max-width:560px){.cta{flex-direction:column;align-items:stretch}.cta .btn{width:100%}}
@@ -122,6 +136,7 @@ footer .fwrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap
     <div class="brand"><span class="mark">VS</span><span>Vip <b>Scanner</b></span></div>
     <nav class="links">
       <a href="#features">المميزات</a>
+      <a href="#shots">صور البرنامج</a>
       <a href="#install">طريقة التثبيت</a>
       <a href="#file">تفاصيل الملف</a>
       <a href="#faq">أسئلة شائعة</a>
@@ -205,6 +220,47 @@ footer .fwrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap
   </div>
 </section>
 
+<section id="shots">
+  <div class="wrap">
+    <h2>صور من البرنامج</h2>
+    <p class="sub">صورة لكل تبويب، اضغط على أي صورة تشوفها بحجمها الكامل.</p>
+    <div class="shots">
+      <a class="shot" href="media/01-documents-scan.jpg" target="_blank" rel="noopener">
+        <img src="media/01-documents-scan.jpg" alt="تبويب المستندات: المصادر والصفحات، كشف الحواف، ومعاينة الصفحة الممسوحة قبل الحفظ" loading="lazy" width="1280" height="881">
+        <span><b>المستندات</b> المستندات: المصادر والصفحات، كشف الحواف، ومعاينة الصفحة قبل الحفظ.</span>
+      </a>
+      <a class="shot" href="media/02-cards.jpg" target="_blank" rel="noopener">
+        <img src="media/02-cards.jpg" alt="تبويب البطاقات: بطاقة الهوية على ورقة A4 بمقاس 85.6×54 مم بوجهين" loading="lazy" width="1280" height="881">
+        <span><b>البطاقات</b> البطاقات: بطاقة الهوية على A4 بمقاس 85.6×54 مم، وجه أمامي وخلفي، وترتيب فوق بعض أو جنب بعض.</span>
+      </a>
+      <a class="shot" href="media/03-birth-certificate.jpg" target="_blank" rel="noopener">
+        <img src="media/03-birth-certificate.jpg" alt="تبويب شهادات ميلاد: نسختان على ورقة A4 عرضي مع خط قص" loading="lazy" width="1280" height="881">
+        <span><b>شهادات ميلاد</b> شهادات ميلاد: نسختان على ورقة A4 واحدة (عرضي)، مع خط قص وترتيب الورقة.</span>
+      </a>
+      <a class="shot" href="media/04-personal-photos.jpg" target="_blank" rel="noopener">
+        <img src="media/04-personal-photos.jpg" alt="تبويب صور شخصية: 4×6 سم على ورقة A4 مع المقاس والهامش والمسافات" loading="lazy" width="1280" height="881">
+        <span><b>صور شخصية</b> صور شخصية: 4×6 سم على ورقة A4، مع ضبط المقاس والهامش والمسافات وخطوط القص.</span>
+      </a>
+      <a class="shot" href="media/05-file-tools.jpg" target="_blank" rel="noopener">
+        <img src="media/05-file-tools.jpg" alt="تبويب أدوات الملفات: ضغط الصور، تحويل لـJPG، دمج وتقسيم وضغط PDF" loading="lazy" width="1280" height="881">
+        <span><b>أدوات الملفات</b> أدوات الملفات: ضغط الصور، تحويل لـJPG، دمج وتقسيم وضغط PDF، واستخراج صفحات. كل المعالجة على الجهاز بدون إنترنت.</span>
+      </a>
+      <a class="shot" href="media/06-text-extraction.jpg" target="_blank" rel="noopener">
+        <img src="media/06-text-extraction.jpg" alt="تبويب الاستخراج النصي: اختيار الصفحات وبدء الاستخراج ونسخ النص" loading="lazy" width="1280" height="881">
+        <span><b>الاستخراج النصي</b> الاستخراج النصي: تختار الصفحات، تبدأ الاستخراج، وتنسخ النص المستخرج.</span>
+      </a>
+      <a class="shot" href="media/07-enhance.jpg" target="_blank" rel="noopener">
+        <img src="media/07-enhance.jpg" alt="تبويب تحسين الصورة: تحسين بالذكاء الاصطناعي بموديل Real-ESRGAN مع مقارنة قبل وبعد" loading="lazy" width="1280" height="881">
+        <span><b>تحسين الصورة</b> تحسين الصورة: تحسين بالذكاء الاصطناعي بموديل Real-ESRGAN محليًا، مع مقارنة قبل وبعد.</span>
+      </a>
+      <a class="shot" href="media/08-government.jpg" target="_blank" rel="noopener">
+        <img src="media/08-government.jpg" alt="تبويب خدمات حكومية: استعلام تكافل وكرامة بالرقم القومي وطباعة النتيجة" loading="lazy" width="1280" height="881">
+        <span><b>خدمات حكومية</b> خدمات حكومية: استعلام تكافل وكرامة بالرقم القومي، مع إخراج وطباعة النتيجة.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="install">
   <div class="wrap">
     <h2>طريقة التثبيت</h2>
@@ -272,6 +328,30 @@ footer .fwrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap
     <div>آخر تحديث للصفحة: 28 ديسمبر 2026</div>
   </div>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <button class="x" type="button" aria-label="Close">&times;</button>
+  <img alt="">
+</div>
+<script>
+  (function(){
+    var lb = document.getElementById('lightbox');
+    var im = lb.querySelector('img');
+    Array.prototype.forEach.call(document.querySelectorAll('a.shot'), function(a){
+      a.addEventListener('click', function(e){
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        im.src = a.getAttribute('href');
+        var t = a.querySelector('img');
+        im.alt = t ? t.alt : '';
+        lb.classList.add('on');
+      });
+    });
+    function close(){ lb.classList.remove('on'); im.removeAttribute('src'); }
+    lb.addEventListener('click', close);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  })();
+</script>
 
 <div class="toast" id="toast">اتنسخ</div>
 <script>
